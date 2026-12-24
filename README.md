@@ -1,46 +1,49 @@
-# BONDO2: RAG-based University Chatbot
+# BONDO2: RAG university chatbot
 
-## Overview
-BONDO2 is a retrieval-augmented generation (RAG) based chatbot designed specifically for universities. It allows you to upload your own data sources (CSV, TXT, or JSON files, PDFs) and create an interactive chatbot that can enhance administrative and academic support through Intelligent Information Retrieval.
+A chatbot that answers questions about a university (faculty, publications, majors, credits) from the university's own files. It uses only open-source models, and it runs on a free Google Colab GPU.
 
+**Demo videos:** [chatbot-demo-videos](chatbot-demo-videos) | **Slides:** [Chatbot.pptx](chatbot-powerpoint-presentation/Chatbot.pptx)
 
-## How to Use
+## How it works
 
-### Prerequisites
-- Your own data source (CSV, TXT, or JSON files, PDFs)
-- Hugging Face account
-- Ngrok account
-- Google Colab account (for server-side hosting)
+1. **Load.** CSV, PDF, TXT and JSON files are read with LangChain loaders.
+2. **Chunk.** Text is split into chunks of 260 characters with an overlap of 100. JSON is split by structure, so related fields stay together.
+3. **Embed.** Each chunk is embedded with `BAAI/bge-m3` and stored in a FAISS index.
+4. **Retrieve.** The closest chunks are fetched, filtered by score, and added to the prompt up to a context limit.
+5. **Answer.** `Llama-2-13b-chat`, loaded in 4-bit so it fits on a T4 GPU, writes the answer from that context.
 
-## Client Side
-To run the client side of the project:
+We also tried Mistral 7B, Qwen 2.5 14B and `bge-large-en-v1.5`. The pair above gave the best answers on our test questions.
 
-1. Navigate to the `/chatbot-client-side` folder.
-2. Follow the README documentation in that folder for detailed setup instructions.
+## What's in the repo
 
-## Server Side
-To set up and run the server side:
+| Folder | What it is |
+|---|---|
+| `chatbot-server-side` | Notebook with the RAG pipeline and a Flask API |
+| `chatbot-client-side` | React (Vite) chat interface, with Markdown and math rendering, speech input and export to Word |
+| `chatbot-scrappers-notebooks` | Notebooks that collect faculty data from Google Scholar and ResearchGate |
+| `chatbot-data-used-in-the-demo` | Sample data |
 
-1. Create a new notebook or import the server-side notebook into Google Colab.
-2. **Important**: Make sure to set the runtime type to T4 GPU, not just CPU.
-3. Upload your data files to the Colab environment.
-4. Create a token on Hugging Face:
-   - Sign up/in at: https://huggingface.co/
-   - Generate a new access token from your account settings.
-5. Create a token on Ngrok:
-   - Sign up/in at: https://dashboard.ngrok.com/login
-   - Generate a new authtoken from your dashboard.
-6. Run all cells in the notebook.
+## Run it
 
-## Connection
-The server-side notebook will provide a public URL via Ngrok that you can use to connect your client application to the RAG backend.
+You need a Hugging Face account with access to Llama 2, and an ngrok account.
 
-## Data Format
-BONDO2 supports various data formats:
-- CSV files (structured data)
-- TXT files (unstructured text)
-- JSON files (structured data)
-- other formats
+**Server**
 
-## Additional Information
-For more detailed instructions and troubleshooting, refer to the documentation in both the client and server directories.
+1. Open `chatbot-server-side/Chatbot_Project_v1.ipynb` in Google Colab and set the runtime to **T4 GPU**.
+2. Upload your data files, and list them under `doc_paths` in the `CONFIG` cell.
+3. Add your Hugging Face and ngrok tokens. Keep them out of any copy you commit.
+4. Run all the cells. The last one prints the public URL of the API.
+
+**Client**
+
+```bash
+cd chatbot-client-side
+npm install
+npm run dev
+```
+
+Then point `src/api/llm.js` at the URL from the notebook. See the [client README](chatbot-client-side/README.md) for more.
+
+## Authors
+
+[Ali Assi](https://github.com/AliiAssi) and [Layal Saad](https://github.com/layalsaad).

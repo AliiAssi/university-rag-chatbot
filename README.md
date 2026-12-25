@@ -2,7 +2,7 @@
 
 A chatbot that answers questions about a university (faculty, publications, majors, credits) from the university's own files. It uses only open-source models, and it runs on a free Google Colab GPU.
 
-**Demo videos:** [chatbot-demo-videos](chatbot-demo-videos) | **Slides:** [Chatbot.pptx](chatbot-powerpoint-presentation/Chatbot.pptx)
+**Demo videos:** [older version of this repo](https://github.com/AliiAssi/university-rag-chatbot/tree/7074b0fe8a4dbebf1d4c81e340a0a5367c73e1ad/chatbot-demo-videos) | **Slides:** [Chatbot.pptx](chatbot-powerpoint-presentation/Chatbot.pptx)
 
 ## How it works
 
@@ -20,7 +20,7 @@ We also tried Mistral 7B, Qwen 2.5 14B and `bge-large-en-v1.5`. The pair above g
 |---|---|
 | `chatbot-server-side` | Notebook with the RAG pipeline and a Flask API |
 | `chatbot-client-side` | React (Vite) chat interface, with Markdown and math rendering, speech input and export to Word |
-| `chatbot-scrappers-notebooks` | Notebooks that collect faculty data from Google Scholar and ResearchGate |
+| `chatbot-scrapers-notebooks` | Notebooks that collect faculty data from Google Scholar and ResearchGate |
 | `chatbot-data-used-in-the-demo` | Sample data |
 
 ## Run it
@@ -47,3 +47,7 @@ Then point `src/api/llm.js` at the URL from the notebook. See the [client README
 ## Authors
 
 [Ali Assi](https://github.com/AliiAssi) and [Layal Saad](https://github.com/layalsaad).
+
+## License
+
+[MIT](LICENSE)

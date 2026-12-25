@@ -2,7 +2,9 @@ import React, { memo, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import html2canvas from 'html2canvas';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import html2canvas from 'html2canvas-pro';
 import { jsPDF } from 'jspdf';
 import { MarkdownErrorBoundary } from './MarkdownErrorBoundary';
 import { CustomRenderers } from '../utils/MarkdownRenderers';
@@ -51,7 +53,8 @@ const MarkdownComponent = memo(function MarkdownComponent({ markdownText }) {
       element.innerHTML = renderToStaticMarkup(
         <div style={{ transform: 'scale(1)', transformOrigin: 'top left' }}>
           <ReactMarkdown 
-            remarkPlugins={[remarkGfm]} 
+            remarkPlugins={[remarkGfm, remarkMath]}
+            rehypePlugins={[rehypeKatex]}
             components={CustomRenderers}
           >
             {markdownText}
@@ -118,7 +121,8 @@ const MarkdownComponent = memo(function MarkdownComponent({ markdownText }) {
       <div className={`relative ${expanded ? "max-h-none" : "max-h-[300px] overflow-hidden"} transition-all`}>
         <ReactMarkdown
           className="prose max-w-none"
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[remarkGfm, remarkMath]}
+          rehypePlugins={[rehypeKatex]}
           components={CustomRenderers}
         >
           {markdownText}

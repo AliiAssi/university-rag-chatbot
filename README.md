@@ -2,7 +2,9 @@
 
 A chatbot that answers questions about a university (faculty, publications, majors, credits) from the university's own files. It uses only open-source models, and it runs on a free Google Colab GPU.
 
-**Demo videos:** [older version of this repo](https://github.com/AliiAssi/university-rag-chatbot/tree/7074b0fe8a4dbebf1d4c81e340a0a5367c73e1ad/chatbot-demo-videos) | **Slides:** [Chatbot.pptx](chatbot-powerpoint-presentation/Chatbot.pptx)
+<img src="docs/demo.gif" alt="The chatbot answering questions about a professor's publications and the credits in a major" width="360">
+
+**Full demo videos:** [older version of this repo](https://github.com/AliiAssi/university-rag-chatbot/tree/7074b0fe8a4dbebf1d4c81e340a0a5367c73e1ad/chatbot-demo-videos) | **Slides:** [Chatbot.pptx](chatbot-powerpoint-presentation/Chatbot.pptx)
 
 ## How it works
 
